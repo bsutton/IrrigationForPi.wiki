@@ -6,9 +6,11 @@ Requirements:
 * ServiceWorker.js
 * ProgressiveApp.js
 * One 192x192 icon (png) for the home screen.
+* Splash Screen icon at least 512x512
 * Code in you base servlet to inject headers and links/meta tags required for PWA.
 
-
+ServiceWorker
+=============
 The ServiceWorker.js is a 'background' service that runs in the browser. Google 'sw.js for chrome pwa'.
 The ServiceWorker.js MUST reside in the root (/) folder of your webapp. For a maven project place it in
 
@@ -95,3 +97,63 @@ function sendMessage(message) {
   });
 }
 ```
+
+ProgressApp.js
+==============
+This script essentially loads the service worker.
+
+```
+if ('serviceWorker' in navigator) {
+	navigator.serviceWorker.register('./ServiceWorker.js', { scope: '/' }).then((reg) => {
+		if (reg.installing) {
+			console.log('Service worker installing');
+		} else if(reg.waiting) {
+			console.log('Service worker installed');
+		} else if(reg.active) {
+			console.log('Service worker active');
+		}
+		else
+			{
+			console.log("Service worker I think the service work failed. reg: " + reg);
+			}
+		
+	}).catch((error) => {
+		console.log('Service worker Registration failed with ' + error); // Registration failed
+	});
+
+  // Communicate with the service worker using MessageChannel API.
+  function sendMessage(message) {
+    return new Promise((resolve, reject) => {
+      const messageChannel = new MessageChannel();
+      messageChannel.port1.onmessage = function(event) {
+        resolve(`Direct message from SW: ${event.data}`);
+      };
+
+      navigator.serviceWorker.controller.postMessage(message, [messageChannel.port2])
+    });
+  }
+}
+```
+Home Screen Icon
+=================
+You need a icon (png file) to be displayed on the users home screen.
+This MUST be 192x192.
+
+Place the file in the below directory:
+`src/main/webapp/VAADIN/themes/mytheme/images/home-screen-192x192.png`
+
+
+Splash Screen Icon
+==================
+The splash screen is displayed when a user clicks the home screen icon whilst your web app loads.
+
+Place the file in the below directory:
+`src/main/webapp/VAADIN/themes/mytheme/images/splash-screen-512x512.png`
+
+
+
+
+
+`
+
+
