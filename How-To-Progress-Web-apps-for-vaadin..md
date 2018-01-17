@@ -3,11 +3,43 @@ This page describes the basic requirements to create a Progressive Web App for v
 Progressive web apps target mobile devices and allow you to launch you web app from a mobile devices home screen, it then looks like a native app !!
 
 Requirements:
+* manifest.json
 * ServiceWorker.js
 * ProgressiveApp.js
 * One 192x192 icon (png) for the home screen.
 * Splash Screen icon at least 512x512
 * Code in you base servlet to inject headers and links/meta tags required for PWA.
+* SSL cert for your site.
+
+Manifest.json
+=============
+This is the progressive web apps manifest and essentially the bit that tells chrome this is a PWA.
+
+```
+
+{
+	"short_name": "Your App Short Name",
+	"name": "Your apps full name",
+	"display": "standalone",
+	"start_url": "/yourhomepage",
+	"theme_color": "#404549",
+	"background_color": "#34373b",
+	"orientation": "portrait",
+	
+	"icons": [
+		{
+			"src": "/irrigation/VAADIN/themes/mytheme/images/home-screen-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/irrigation/VAADIN/themes/mytheme/images/splash-screen-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	]
+}
+```
 
 ServiceWorker
 =============
