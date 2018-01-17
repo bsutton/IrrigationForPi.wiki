@@ -6,9 +6,10 @@ Requirements:
 * manifest.json
 * ServiceWorker.js
 * ProgressiveApp.js
+* View Port meta tag
+* Servlet to inject headers and links/meta tags required for PWA.
 * One 192x192 icon (png) for the home screen.
 * Splash Screen icon at least 512x512
-* Code in you base servlet to inject headers and links/meta tags required for PWA.
 * SSL cert for your site.
 
 Manifest.json
@@ -129,6 +130,22 @@ function sendMessage(message) {
   });
 }
 ```
+View Port meta tag
+==================
+With vaadin 8 (.1?) you can add a view port meta tag using annotations:
+The view port is required for any Responsive vaadin web app not just PWAs.
+
+Add the view port tag at the top of you existing UI class:
+```
+@Theme("mytheme")
+@Viewport("width=device-width, initial-scale=1.0")
+public class YourUI extends UI
+{
+```
+
+* Servlet to inject headers and links/meta tags required for PWA.
+
+
 
 ProgressApp.js
 ==============
