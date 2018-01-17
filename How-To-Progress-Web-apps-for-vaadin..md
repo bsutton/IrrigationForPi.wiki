@@ -143,8 +143,138 @@ public class YourUI extends UI
 {
 ```
 
-* Servlet to inject headers and links/meta tags required for PWA.
+Servlet
+========
+You need to enhance your existing Servlet to inject additional tags required for a PWA application.
+If you have used one of the default Vaadin templates you should aready
+have the servlet defined in the bottom of your UI class.
+Extract the servlet to a seperate class file and update it as follows:
 
+```
+package your.package.name;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+
+import org.apache.commons.io.IOUtils;
+import org.jsoup.nodes.Element;
+
+import com.vaadin.annotations.VaadinServletConfiguration;
+import com.vaadin.server.BootstrapFragmentResponse;
+import com.vaadin.server.BootstrapListener;
+import com.vaadin.server.BootstrapPageResponse;
+import com.vaadin.server.RequestHandler;
+import com.vaadin.server.ServiceException;
+import com.vaadin.server.SessionInitEvent;
+import com.vaadin.server.SessionInitListener;
+import com.vaadin.server.VaadinRequest;
+import com.vaadin.server.VaadinResponse;
+import com.vaadin.server.VaadinServlet;
+import com.vaadin.server.VaadinSession;
+
+@WebServlet(urlPatterns = "/*", name = "YourAppname", asyncSupported = true)
+@VaadinServletConfiguration(ui = YourUI.class, productionMode = false)
+public class YourServlet extends VaadinServlet
+{
+	private static final long serialVersionUID = 1L;
+
+	@Override
+	protected void servletInitialized() throws ServletException
+	{
+		super.servletInitialized();
+
+		getService().addSessionInitListener(new SessionInitListener()
+		{
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public void sessionInit(SessionInitEvent event) throws ServiceException
+			{
+				event.getSession().addRequestHandler(new RequestHandler()
+				{
+					private static final long serialVersionUID = 1L;
+
+					@Override
+					public boolean handleRequest(VaadinSession session
+                                            , VaadinRequest request
+                                            , VaadinResponse response) throws IOException
+					{
+						String pathInfo = request.getPathInfo();
+						InputStream in = null;
+
+						// Handle requests for ServiceWorker.js as its in an
+                                                // an abnormal location (/)
+						if (pathInfo.endsWith("ServiceWorker.js"))
+						{
+                                                       // ensures that the scope is the whole web site.
+							response.setHeader("Service-Worker-Allowed", "/");
+							response.setContentType("application/javascript");
+							in = getClass().getResourceAsStream("/ServiceWorker.js");
+						}
+
+						if (in != null)
+						{
+							OutputStream out = response.getOutputStream();
+							IOUtils.copy(in, out);
+							in.close();
+							out.close();
+							return true;
+						}
+						else
+						{
+							return false;
+						}
+					}
+				});
+
+				event.getSession().addBootstrapListener(new BootstrapListener()
+				{
+					private static final long serialVersionUID = 1L;
+
+					@Override
+					public void modifyBootstrapFragment(
+							BootstrapFragmentResponse response)
+					{
+						// NOOP
+					}
+
+					@Override
+					public void modifyBootstrapPage(BootstrapPageResponse response)
+					{
+						Element head = response.getDocument()
+								.head();
+ 						/** Add tags to the head element to make this a PWA app **/
+						
+						/** Icon for the home screen */
+						head.prependElement("link")
+						.attr("src", "/irrigation/VAADIN/themes/mytheme/images/home-screen-192x192.png");
+					
+						/** Set the theme colour **/
+						head.prependElement("meta")
+								.attr("name", "theme-color")
+								.attr("content", "#00b4f0");
+
+						/** link to the manifest for the pwa **/
+						head.prependElement("link")
+								.attr("rel", "manifest")
+								.attr("href", "VAADIN/manifest.json");
+
+						/** Add the ProgressiveApp.js to the bottom of the page */
+						Element body = response.getDocument().body();
+						body.appendElement("script")
+								.attr("type", "text/javascript")
+								.attr("src", "./VAADIN/js/ProgressiveApp.js");
+					}
+				});
+			}
+		});
+	}
+}
+```
 
 
 ProgressApp.js
