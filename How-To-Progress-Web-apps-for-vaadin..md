@@ -1,5 +1,10 @@
 This page describes the basic requirements to create a Progressive Web App for vaadin.
 
+IrrigationForPi (aka Pi-gation) is a full PWA application and you can use it as a reference.
+This guide highlights the pieces that make pi-gation a PWA.
+
+PWAs work on all modern mobile devices including iOS.
+
 I gleaned a good deal of this information from the Blog by AMahdy AbdElAziz which you can reference here:
 
 https://vaadin.com/blog/progressive-web-apps-in-java
@@ -16,6 +21,7 @@ Requirements:
 * Splash Screen icon at least 512x512
 * Mobile friendly Styles
 * SSL cert for your site.
+* Add your PWA to your mobile home screen
 
 Manifest.json
 =============
@@ -406,8 +412,20 @@ During development providing you access the site via 'localhost' this restrictio
 You can look at the Pi-gation install guide for details on getting your tomcat 8 instance running with HTTPS.
 We use tomcat 8, Apache2 and Lets Encrypt (certbot) for the certificate (these are free).
 
+Add your PWA to your mobile home screen
+=======================================
+Now the chrome team are a little vague in this area.
+Apparently if the a user accesses your app a number of times chrome will eventually offer to add your PWA to the 
+users home screen. The heuristics behind this are not document.
 
+You can however directly add the app to your home screen.
+Open chrome on your mobile device.
+Enter the URL to your web app (MUST be HTTPS!!!!!!).
+Once the app loads click on the chrome menu '...'.
+You should see an option
+Add to Home Screen
 
+Yeah you are done!!!
 
 `
 
