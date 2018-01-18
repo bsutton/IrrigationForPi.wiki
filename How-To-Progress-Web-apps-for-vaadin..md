@@ -10,6 +10,7 @@ Requirements:
 * Servlet to inject headers and links/meta tags required for PWA.
 * One 192x192 icon (png) for the home screen.
 * Splash Screen icon at least 512x512
+* Mobile friendly Styles
 * SSL cert for your site.
 
 Manifest.json
@@ -329,6 +330,66 @@ The splash screen is displayed when a user clicks the home screen icon whilst yo
 Place the file in the below directory:
 `src/main/webapp/VAADIN/themes/mytheme/images/splash-screen-512x512.png`
 
+Mobile friendly Styles
+======================
+The standard vaadin Valo themes are not setup for a mobile app.
+To overcome this you are going to need to do a couple of things.
+
+For each component that you need to be responsive you need to do something similar to:
+
+```
+	gardenBedName = new TextField("Label");
+	topLine.addComponent(gardenBedName);
+        // set the style name to one that we define in you custom style sheet later...
+	gardenBedName.setStyleName("pwa-label");
+        // Tell vaadin that this is a responsive component
+	Responsive.makeResponsive(gardenBedName);
+
+	Button btnSave = new Button("Save");
+        // set the style name to one that we define in you custom style sheet later...
+	btnSave.setStyleName("pwa-button");
+        // Tell vaadin that this is a responsive component
+	Responsive.makeResponsive(btnSave);
+```
+Now you need to define the responsive styles we used above.
+In you custom theme
+`src/main/webapp/VAADIN/themes/mytheme/mytheme.scss`
+
+```
+@import "../valo/valo.scss";
+
+@mixin mytheme {
+  @include valo;
+
+  // Insert your own theme rules here
+  
+  // the 'width-range' attribute says use this style when the device is 0-700 pixels wide.
+  .pwa-heading[width-range="0-700"]
+  {	
+        font-weight: bold;
+        font-size: 40px;
+        line-height: 50px
+  }
+  .pwa-heading[width-range="701-4000"]
+  {	
+        font-weight: bold;
+        font-size: 16px;
+        line-height: 18px
+  }
+   .pwa-label[width-range="0-700"]
+  {	
+        font-weight: bold;
+        font-size: 20px;
+        line-height: 22px
+  }
+
+  .pwa-button[width-range="0-1080"]
+  {	
+  		// width: 200px;
+       height: 50px;
+  }
+
+```
 
 
 
