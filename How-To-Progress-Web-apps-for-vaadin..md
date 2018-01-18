@@ -388,8 +388,16 @@ In you custom theme
   		// width: 200px;
        height: 50px;
   }
-
+}
 ```
+
+HTTPS 
+=====
+For your web app to act as a PWA it MUST be loaded using HTTPS.
+During development providing you access the site via 'localhost' this restriction is relaxed.
+
+You can look at the Pi-gation install guide for details on getting your tomcat 8 instance running with HTTPS.
+We use tomcat 8, Apache2 and Lets Encrypt (certbot) for the certificate (these are free).
 
 
 
