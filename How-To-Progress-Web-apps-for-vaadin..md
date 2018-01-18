@@ -250,6 +250,9 @@ public class YourServlet extends VaadinServlet
 								.head();
  						/** Add tags to the head element to make this a PWA app **/
 						
+               					/** Give our app a title */
+						head.prependElement("title").appendText("Your App Name");
+
 						/** Icon for the home screen */
 						head.prependElement("link")
 						.attr("src", "/yourservletcontext/VAADIN/themes/mytheme/images/home-screen-192x192.png");
