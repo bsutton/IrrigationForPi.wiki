@@ -1,5 +1,9 @@
 This page describes the basic requirements to create a Progressive Web App for vaadin.
 
+I gleaned a good deal of this information from the Blog by AMahdy AbdElAziz which you can reference here:
+
+https://vaadin.com/blog/progressive-web-apps-in-java
+
 Progressive web apps target mobile devices and allow you to launch you web app from a mobile devices home screen, it then looks like a native app !!
 
 Requirements:
