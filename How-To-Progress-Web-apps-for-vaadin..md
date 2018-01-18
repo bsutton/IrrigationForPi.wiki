@@ -22,19 +22,19 @@ This is the progressive web apps manifest and essentially the bit that tells chr
 	"short_name": "Your App Short Name",
 	"name": "Your apps full name",
 	"display": "standalone",
-	"start_url": "/yourhomepage",
+	"start_url": "/yourservletcontext",
 	"theme_color": "#404549",
 	"background_color": "#34373b",
 	"orientation": "portrait",
 	
 	"icons": [
 		{
-			"src": "/irrigation/VAADIN/themes/mytheme/images/home-screen-192x192.png",
+			"src": "/yourservletcontext/VAADIN/themes/mytheme/images/home-screen-192x192.png",
 			"sizes": "192x192",
 			"type": "image/png"
 		},
 		{
-			"src": "/irrigation/VAADIN/themes/mytheme/images/splash-screen-512x512.png",
+			"src": "/yourservletcontext/VAADIN/themes/mytheme/images/splash-screen-512x512.png",
 			"sizes": "512x512",
 			"type": "image/png"
 		}
@@ -55,7 +55,7 @@ var CACHE_VERSION = 8;
 
 // Extend this array to include all static files that you website loads.
 var filesToCache = [
-  '/irrigation/js/ProgressiveApp.js',
+  '/yourservletcontext/js/ProgressiveApp.js',
 ];
 
 self.oninstall = function(event) {
@@ -251,7 +251,7 @@ public class YourServlet extends VaadinServlet
 						
 						/** Icon for the home screen */
 						head.prependElement("link")
-						.attr("src", "/irrigation/VAADIN/themes/mytheme/images/home-screen-192x192.png");
+						.attr("src", "/yourservletcontext/VAADIN/themes/mytheme/images/home-screen-192x192.png");
 					
 						/** Set the theme colour **/
 						head.prependElement("meta")
