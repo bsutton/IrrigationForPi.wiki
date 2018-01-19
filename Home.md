@@ -8,8 +8,8 @@ To use Pi-gation you need a Raspberry PI, one or more relay boards wired up to d
 #Overview
 
 As Pi-gation is a Progressive Web App which means it can be installed onto your mobile device's home screen (android, with apple support expected in the not too distant future) and launched like an a native app or accessed as a normal web page. 
-![UI](https://github.com/bsutton/IrrigationForPi/blob/master/screenshots/Menu.png)
 
+![UI](https://github.com/bsutton/IrrigationForPi/blob/master/screenshots/Menu.png)
 
 Pi-gation allows you to configure Pins on the Raspberry Pi to control various devices such as Lights and Valves for an irrigation system.
 
@@ -45,7 +45,19 @@ Most commonly used relay boards require this value to be set to Low.
 
 ## Garden Beds
 
-Once you have configured
+Once you have configured an End Point you can then configure a Garden Bed to use the End Point.
+
+### Label
+A meaningful name for the Garden Bed.
+
+### Valve
+The End Point used to control water flow to the Garden Bed.
+
+### Master Valve
+If required you can configure a Master Vale that will be turned on when the Garden Bed begins a watering cycle.
+
+
+
 
 
 
