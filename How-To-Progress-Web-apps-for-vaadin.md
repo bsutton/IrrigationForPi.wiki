@@ -25,6 +25,8 @@ Requirements:
 
 Manifest.json
 =============
+`/src/main/webapp/VAADIN/manifest.json`
+
 This is the progressive web apps manifest and essentially the bit that tells chrome this is a PWA.
 
 ```
@@ -55,10 +57,11 @@ This is the progressive web apps manifest and essentially the bit that tells chr
 
 ServiceWorker
 =============
+`/src/resources/ServiceWorker.js`
+
 The ServiceWorker.js is a 'background' service that runs in the browser. Google 'sw.js for chrome pwa'.
 The ServiceWorker.js MUST reside in the root (/) folder of your webapp. For a maven project place it in
 
-`/src/resources/ServiceWorker.js`
 
 ```
 var CACHE_NAME = 'serviceworker-ex';
@@ -143,13 +146,17 @@ function sendMessage(message) {
 ```
 View Port meta tag
 ==================
-With vaadin 8 (.1?) you can add a view port meta tag using annotations:
+With vaadin 8.2 you can add a view port meta tag using annotations:
 The view port is required for any Responsive vaadin web app not just PWAs.
+
+To be fully compliant you also need to add the @PushStateNavigation annotation available from Vaadin 8.2.
+This changes view URLS form ../xxx/#viewname to ../xxx/viewname and makes the back button work!
 
 Add the view port tag at the top of you existing UI class:
 ```
 @Theme("mytheme")
 @Viewport("width=device-width, initial-scale=1.0")
+@PushStateNavigation
 public class YourUI extends UI
 {
 ```
@@ -291,8 +298,9 @@ public class YourServlet extends VaadinServlet
 ```
 
 
-ProgressApp.js
+ProgressiveApp.js
 ==============
+`/src/main/webapp/VAADIN/js/ProgressiveApp.js
 This script essentially loads the service worker.
 
 ```
@@ -329,26 +337,23 @@ if ('serviceWorker' in navigator) {
 ```
 Home Screen Icon
 =================
+`src/main/webapp/VAADIN/themes/mytheme/images/home-screen-192x192.png`
+
 You need a icon (png file) to be displayed on the users home screen.
 This MUST be 192x192.
 
-Place the file in the below directory:
-`src/main/webapp/VAADIN/themes/mytheme/images/home-screen-192x192.png`
-
-
 Splash Screen Icon
 ==================
-The splash screen is displayed when a user clicks the home screen icon whilst your web app loads.
-
-Place the file in the below directory:
 `src/main/webapp/VAADIN/themes/mytheme/images/splash-screen-512x512.png`
+
+The splash screen is displayed when a user clicks the home screen icon whilst your web app loads.
 
 Mobile friendly Styles
 ======================
 The standard vaadin Valo themes are not setup for a mobile app.
 To overcome this you are going to need to do a couple of things.
 
-For each component that you need to be responsive you need to do something similar to:
+For each component that you need to be responsive to the size of the device you need to do something similar to:
 
 ```
 	gardenBedName = new TextField("Label");
@@ -365,7 +370,8 @@ For each component that you need to be responsive you need to do something simil
 	Responsive.makeResponsive(btnSave);
 ```
 Now you need to define the responsive styles we used above.
-In you custom theme
+
+In you custom theme.
 `src/main/webapp/VAADIN/themes/mytheme/mytheme.scss`
 
 ```
@@ -407,7 +413,7 @@ In you custom theme
 HTTPS 
 =====
 For your web app to act as a PWA it MUST be loaded using HTTPS.
-During development providing you access the site via 'localhost' this restriction is relaxed.
+During development, providing you access the site via 'localhost' this restriction is relaxed.
 
 You can look at the Pi-gation install guide for details on getting your tomcat 8 instance running with HTTPS.
 We use tomcat 8, Apache2 and Lets Encrypt (certbot) for the certificate (these are free).
@@ -416,7 +422,7 @@ Add your PWA to your mobile home screen
 =======================================
 Now the chrome team are a little vague in this area.
 Apparently if the a user accesses your app a number of times chrome will eventually offer to add your PWA to the 
-users home screen. The heuristics behind this are not document.
+users home screen. The heuristics behind this are not documented and in at least one trial conducted chrome offer the user the option to add it to the home screen the first time they accessed the site.
 
 You can however directly add the app to your home screen.
 Open chrome on your mobile device.
@@ -425,7 +431,7 @@ Once the app loads click on the chrome menu '...'.
 You should see an option
 Add to Home Screen
 
-Yeah you are done!!!
+Yeah! you are done!!!
 
 `
 
