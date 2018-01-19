@@ -15,7 +15,7 @@ Pi-gation allows you to configure Pins on the Raspberry Pi to control various de
 
 In theory the app can be used to control any device attached to a Pi but it has specific pages that are fashioned around configuring irrigation and lighting systems.
 
-#Configuration
+# Configuration
 
 ## End Points
 To configure your Pi-gation system you start by creating an 'End Point' for each controlled device.
@@ -26,20 +26,25 @@ Once you have configured an End Point you can check that it is correctly activat
 Provide an meaningful name to the End Point so you can easily identify the End Point when configuring Garden Beds or Lights. Often the End Point name and the Garden Bed name are identical and the same goes for lighting.
 
 ### Type
+
 End Points represent one of:
+
 * Valve - A Valve controls one irrigation line or as we call it one Garden Bed.
 * Master Valve - A Master Valve is optional in an irrigation system. Master Valves are used when you have an 'upstream' valve that must be turned on to allow flow through one or more 'Valves'.
 A Master valve is generally used to allow lines down stream of the Master Valve to be run as low pressure lines. Pi-gation can be configured to 'bleed' the pressure of any downstream line when shutting down a Garden Bed. This reduces the chance of having a major leak in any of the downstream lines as only the lines above the master valve need to be able to handle continuous high pressure.
 * Light - A Light can turn off one or more lights attached to a single circuit. 
 
 ### Pin
+
 Each End Point must be associated with a Raspberry PI GPIO Pin. No two End Points can control the same Pin.
 
 ### Activation
+
 Activation describes whether the Raspberry Pin needs to be set High or Low to activate the attached device.
 Most commonly used relay boards require this value to be set to Low.
 
 ## Garden Beds
+
 Once you have configured
 
 
