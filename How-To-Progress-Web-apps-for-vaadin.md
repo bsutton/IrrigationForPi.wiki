@@ -3,7 +3,7 @@ This page describes the basic requirements to create a Progressive Web App for v
 IrrigationForPi (aka Pi-gation) is a full PWA application and you can use it as a reference.
 This guide highlights the pieces that make pi-gation a PWA.
 
-PWAs work on all modern mobile devices including iOS.
+PWAs work on all modern mobile devices including iOS although at this point in time you can't install the app to the iOS home screen. Apple currently have ServiceWorkers in preview.
 
 I gleaned a good deal of this information from the Blog by AMahdy AbdElAziz which you can reference here:
 
