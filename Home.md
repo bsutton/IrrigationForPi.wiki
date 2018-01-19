@@ -54,8 +54,12 @@ A meaningful name for the Garden Bed.
 The End Point used to control water flow to the Garden Bed.
 
 ### Master Valve
-If required you can configure a Master Vale that will be turned on when the Garden Bed begins a watering cycle.
+If required you can configure a Master Vale that will be turned on when the Garden Bed begins a watering cycle and turned off at the End of the watering cycle.
+If the Master Valve has the setting 'Bleed Line' set then at the end of the watering cycle the Master Valve will be turned off and then 30 seconds later the Bed's Valve will be turned off. This allows the line between the Master Valve and the Valve to be 'de-pressurised'. At the start of a watering cycle the Valve is always turned on 2 seconds before the Master Valve to again ensure that the line between the Master Valve and the Valve is always maintained at a low pressure.
 
+# Operation
+To water your garden open the Garden Beds page on the main menu and click the On/Off toggle switch.
+Now sit back and watch the water flow.
 
 
 
