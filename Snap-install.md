@@ -2,9 +2,16 @@ This is a work in progress.
 
 # To install from snap:
 
-## First install snap craft.
+## First install snap.
 
-`sudo apt install snapcraft`
+`sudo apt install snap`
+
+## Install snapcraft
+sudo snap install snapcraft
+
+or for bleeding edge version
+
+sudo snap install --classic --edge snapcraft
 
 Download the pi-gation snap from the list of release files.
 
