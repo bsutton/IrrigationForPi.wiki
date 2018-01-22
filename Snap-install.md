@@ -7,7 +7,7 @@ This is a work in progress.
 `sudo apt install snap`
 
 ## Install snapcraft
-sudo snap install snapcraft
+sudo snap install --classic snapcraft
 
 or for bleeding edge version
 
